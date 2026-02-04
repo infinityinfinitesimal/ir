@@ -1,0 +1,230 @@
+---
+// Place your logo in /public/images/logo-white.png
+// Place your logo in /public/images/logo-white.png
+const logoUrl = "/images/logo-white.png"; 
+import { Icon } from 'astro-icon/components';
+---
+
+<section id="golden-circle-section" class="relative bg-white overflow-x-clip">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start">
+    
+    <!-- Left Side: Sticky Golden Circle -->
+    <!-- pt-16 accounts for the header, centering content in the remaining viewable space -->
+    <div class="md:w-1/2 h-screen sticky top-0 flex items-center justify-center p-8 pt-16">
+      <!-- Headline fades in later -->
+      <h2 class="absolute top-32 left-0 right-0 z-10 text-3xl lg:text-5xl font-bold tracking-tight text-[#D0A933] text-center opacity-0 transition-opacity duration-1000 delay-[2000ms] reveal-element">
+        THE GOLDEN<br />CIRCLE
+      </h2>
+      
+      <div class="relative w-[320px] h-[320px] lg:w-[480px] lg:h-[480px] flex items-center justify-center group">
+        
+        <!-- Blue Dot for Entrance -->
+        <div id="blue-dot" class="absolute w-8 h-8 rounded-full bg-[#0f2658] z-50 opacity-0"></div>
+
+        <!-- Floating Labels (Scroll Triggered) -->
+        <div class="contents">
+          <!-- Floating Label: WHAT (Top Left) -->
+          <div id="gc-label-what" class="absolute -top-6 -left-4 lg:-top-8 lg:-left-12 w-40 lg:w-48 text-left z-40 pointer-events-none opacity-0 transition-opacity duration-700">
+            <h3 class="text-2xl font-bold text-gray-900 mb-1">WHAT</h3>
+            <p class="text-sm font-medium text-gray-500 leading-snug">
+              Every organization on the planet knows 'WHAT' they do. These are products they sell or the services.
+            </p>
+          </div>
+
+          <!-- Floating Label: HOW (Bottom Left) -->
+          <div id="gc-label-how" class="absolute bottom-4 -left-4 lg:bottom-12 lg:-left-12 w-40 lg:w-48 text-left z-40 pointer-events-none opacity-0 transition-opacity duration-700">
+            <h3 class="text-2xl font-bold text-gray-900 mb-1">HOW</h3>
+            <p class="text-sm font-medium text-gray-500 leading-snug">
+              Some organizations know 'HOW' they do it. These are the things that make them special.
+            </p>
+          </div>
+
+          <!-- Floating Label: WHY (Bottom Right) -->
+          <div id="gc-label-why" class="absolute bottom-4 -right-4 lg:bottom-12 lg:-right-12 w-40 lg:w-48 text-left z-40 pointer-events-none opacity-0 transition-opacity duration-700">
+            <h3 class="text-2xl font-bold text-gray-900 mb-1">WHY</h3>
+            <p class="text-sm font-medium text-gray-500 leading-snug">
+              Very few organizations know WHY they do what they do. Purpose, cause or belief.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rings Container -->
+        <div id="rings-container" class="contents">
+          <!-- Outer Ring -->
+          <div class="ring-item absolute inset-0 rounded-full bg-[#F58220] shadow-md scale-0 origin-center transition-transform duration-500 group-hover:scale-105" style="z-index: 10;"></div>
+          <!-- Middle Ring -->
+          <div class="ring-item absolute inset-[15%] rounded-full bg-[#E35205] shadow-inner scale-0 origin-center transition-transform duration-500 group-hover:scale-105" style="z-index: 20;"></div>
+          <!-- Inner Ring -->
+          <div class="ring-item absolute inset-[30%] rounded-full bg-[#B7121F] flex items-center justify-center shadow-xl scale-0 origin-center transition-transform duration-500 group-hover:scale-105" style="z-index: 30;">
+            <img 
+              src={logoUrl} 
+              alt="Infinity Reach Logo" 
+              class="w-3/5 h-auto object-contain opacity-90"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Scrollable Sections -->
+    <div class="md:w-1/2 px-8 flex flex-col gap-40 pt-[calc(50vh-10rem)] pb-[calc(50vh-10rem)]">
+      
+      <!-- What We Do Card -->
+      <div class="flex items-center justify-center">
+        <div id="gc-section-what" class="gc-card bg-white rounded-3xl p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 opacity-30 blur-[2px] scale-95 transition-all duration-700 ease-out max-w-2xl">
+          <div class="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mb-8">
+            <Icon name="lucide:store" class="w-8 h-8 text-blue-600" />
+          </div>
+          <h3 class="text-3xl font-bold tracking-tight text-gray-900 mb-4">WHAT WE DO?</h3>
+          <p class="text-lg text-gray-500 leading-relaxed">
+            Infinity Reach works at the intersection of branding, marketing, and technology to help businesses truly make sense of digital, not just use it.
+          </p>
+        </div>
+      </div>
+
+      <!-- How We Do Card -->
+      <div class="flex items-center justify-center">
+        <div id="gc-section-how" class="gc-card bg-white rounded-3xl p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 opacity-30 blur-[2px] scale-95 transition-all duration-700 ease-out max-w-2xl">
+          <div class="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center mb-8">
+            <Icon name="lucide:zap" class="w-8 h-8 text-indigo-600" />
+          </div>
+          <h3 class="text-3xl font-bold tracking-tight text-gray-900 mb-4">HOW WE DO?</h3>
+          <p class="text-lg text-gray-500 leading-relaxed">
+             We approach digital marketing with restraint, context, and accountability, focusing on real business impact, not a checklist of activities.
+          </p>
+        </div>
+      </div>
+
+      <!-- Why We Do Card -->
+      <div class="flex items-center justify-center">
+        <div id="gc-section-why" class="gc-card bg-white rounded-3xl p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 opacity-30 blur-[2px] scale-95 transition-all duration-700 ease-out max-w-2xl">
+          <div class="w-16 h-16 rounded-full bg-rose-50 flex items-center justify-center mb-8">
+            <Icon name="lucide:heart" class="w-8 h-8 text-rose-600" />
+          </div>
+          <h3 class="text-3xl font-bold tracking-tight text-gray-900 mb-4">WHY WE DO?</h3>
+          <p class="text-lg text-gray-500 leading-relaxed">
+            Because digital marketing can level the playing field. Infinity Reach exists to help passionate entrepreneurs turn what they build into something the world can discover and trust.
+          </p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<script>
+  // Animation Sequence Logic
+  const section = document.getElementById('golden-circle-section');
+  const blueDot = document.getElementById('blue-dot');
+  const rings = document.querySelectorAll('.ring-item');
+  const revealElements = document.querySelectorAll('.reveal-element');
+
+  if (section && blueDot) {
+    // 1. Entrance Animation Observer
+    const entranceObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          blueDot.classList.add('animate-drop');
+          
+          setTimeout(() => {
+            rings.forEach((ring, index) => {
+              setTimeout(() => {
+                 ring.classList.remove('scale-0');
+                 ring.classList.add('scale-100');
+                 setTimeout(() => {
+                    ring.classList.add('animate-ripple');
+                 }, 1000);
+              }, index * 200);
+            });
+          }, 1000);
+
+           revealElements.forEach(el => el.classList.remove('opacity-0'));
+          entranceObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    entranceObserver.observe(section);
+
+    // 2. Center Focus Observer (Cards & Labels)
+    const labelWhat = document.getElementById('gc-label-what');
+    const labelHow = document.getElementById('gc-label-how');
+    const labelWhy = document.getElementById('gc-label-why');
+
+    const focusObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const isVisible = entry.isIntersecting;
+        const targetId = entry.target.id;
+        
+        // Toggle Active State on Card
+        if (isVisible) {
+          entry.target.classList.add('active-card');
+          entry.target.classList.remove('opacity-30', 'blur-[2px]', 'scale-95');
+        } else {
+          entry.target.classList.remove('active-card');
+          entry.target.classList.add('opacity-30', 'blur-[2px]', 'scale-95');
+        }
+
+        // Logic for Labels - Accumulate visibility
+        // If 'what' triggers, show what.
+        if (isVisible && targetId === 'gc-section-what') {
+             labelWhat?.classList.remove('opacity-0');
+        }
+        if (isVisible && targetId === 'gc-section-how') {
+             labelHow?.classList.remove('opacity-0');
+        }
+        if (isVisible && targetId === 'gc-section-why') {
+             labelWhy?.classList.remove('opacity-0');
+        }
+
+      });
+    }, { 
+      rootMargin: '-45% 0px -45% 0px', // Hit the exact center 10% band
+      threshold: 0
+    });
+
+    const sectionWhat = document.getElementById('gc-section-what');
+    const sectionHow = document.getElementById('gc-section-how');
+    const sectionWhy = document.getElementById('gc-section-why');
+
+    if (sectionWhat) focusObserver.observe(sectionWhat);
+    if (sectionHow) focusObserver.observe(sectionHow);
+    if (sectionWhy) focusObserver.observe(sectionWhy);
+  }
+</script>
+
+<style>
+  /* Drop Animation */
+  @keyframes dropIn {
+    0% { transform: translateY(-50vh) scale(0.5); opacity: 0; }
+    50% { transform: translateY(0) scale(1.2); opacity: 1; }
+    70% { transform: translateY(0) scale(0.9); opacity: 1; }
+    100% { transform: translateY(0) scale(3); opacity: 0; } /* Explode into rings */
+  }
+  
+  .animate-drop {
+    animation: dropIn 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  /* Ripple Animation (Continuous) */
+  @keyframes ripple {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+  
+  .animate-ripple {
+    animation: ripple 3s ease-in-out infinite;
+    /* Use custom delays via style attribute if needed, but simple ripple is fine */
+  }
+
+  /* Right-side text consistency helpers if needed */
+  .text-gray-900 { color: #111827; }
+  .text-gray-600 { color: #4b5563; }
+
+  /* Active Card Style (Applied via script) */
+  .active-card {
+    opacity: 1 !important;
+    filter: blur(0) !important;
+    transform: scale(1) !important;
+  }
+</style>

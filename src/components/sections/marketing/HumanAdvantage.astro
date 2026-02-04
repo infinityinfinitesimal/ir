@@ -1,0 +1,45 @@
+---
+import BentoGrid from './BentoGrid.astro';
+
+const philosophyItems = [
+  {
+    title: 'Human-Centric Strategy',
+    description:
+      'We believe marketing is about people. Our strategies prioritize genuine human connection over algorithms.',
+    icon: 'lucide:heart',
+    size: 'large' as const,
+    accent: 'primary' as const,
+    href: '/about',
+  },
+  {
+    title: 'Creative Storytelling',
+    description:
+      'We craft compelling narratives that resonate with your audience and build lasting brand loyalty.',
+    icon: 'lucide:pen-tool',
+    size: 'medium' as const,
+    accent: 'purple' as const,
+    href: '/work',
+  },
+  {
+    title: 'AI-Powered Efficiency',
+    description: 'We leverage cutting-edge AI to optimize campaigns and personalize experiences at scale.',
+    icon: 'lucide:cpu',
+    accent: 'blue' as const,
+    href: '/services',
+  },
+  {
+    title: 'Data-Driven Decisions',
+    description: 'Every creative decision is backed by real-time data and performance metrics.',
+    icon: 'lucide:bar-chart-2',
+    accent: 'green' as const,
+    href: '/services/analytics',
+  },
+];
+---
+
+<BentoGrid
+  title="The Human Advantage"
+  subtitle="We believe in the power of human creativity amplified by technology."
+  items={philosophyItems}
+  background="muted"
+/>

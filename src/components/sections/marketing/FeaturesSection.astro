@@ -1,97 +1,302 @@
 ---
 /**
- * FeaturesSection - Flexible features section with optional heading
- *
- * @description
- * A flexible features section that can display with or without title/subtitle.
- * Displays features in a responsive grid (1 column on mobile, 2 on tablet, 3 on desktop).
- *
- * @example With heading
- * ```astro
- * <FeaturesSection
- *   title="Everything you need to ship"
- *   subtitle="From development to production, we provide all the tools."
- *   features={[...]}
- * />
- * ```
- *
- * @example Grid only (no heading)
- * ```astro
- * <FeaturesSection features={[...]} />
- * ```
+ * FeaturesSection - Interactive Tabbed Carousel
  */
-
 import { Icon } from 'astro-icon/components';
 
 interface Feature {
-  /** Icon name from Lucide (e.g., "lucide:zap", "lucide:shield") */
   icon: string;
-  /** Feature title text */
   title: string;
-  /** Feature description text */
+  contentTitle?: string;
   description: string;
+  image?: string;
+  video?: string;
 }
 
 interface Props {
-  /** Optional section heading title */
   title?: string;
-  /** Optional section subtitle/description */
   subtitle?: string;
-  /** Array of features to display */
   features: Feature[];
-  /** Section background style */
   background?: 'default' | 'muted' | 'accent';
-  /** Optional footer link */
   footerLink?: { label: string; href: string };
 }
 
-const { title, subtitle, features, footerLink, background = 'muted' } = Astro.props;
-const hasHeading = title || subtitle;
+const { title, subtitle, features, footerLink, background = 'default' } = Astro.props;
 
 const bgClass = {
-  default: 'bg-background',
-  muted: 'bg-surface',
-  accent: 'bg-primary/5',
+  default: 'bg-white',
+  muted: 'bg-gray-50',
+  accent: 'bg-blue-50/50',
 }[background];
 ---
 
-<section class:list={['py-section', bgClass]}>
+<section id="features-carousel" class:list={['py-20 lg:py-32 overflow-hidden', bgClass]}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    {
-      hasHeading && (
-        <div class="text-center">
-          {title && <h2 class="text-3xl sm:text-4xl font-bold text-text">{title}</h2>}
-          {subtitle && <p class="mt-4 text-lg text-text-muted max-w-2xl mx-auto">{subtitle}</p>}
-        </div>
-      )
-    }
-    <div
-      class:list={['grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8', { 'mt-12': hasHeading }]}
-    >
-      {
-        features.map((feature) => (
-          <div class="p-6 rounded-lg bg-surface border border-border">
-            <div class="w-12 h-12 flex items-center justify-center rounded-md bg-primary/10 text-primary mb-4">
-              <Icon name={feature.icon} class="w-6 h-6" aria-hidden="true" />
-            </div>
-            <h3 class="text-lg font-semibold text-text mb-2">{feature.title}</h3>
-            <p class="text-text-muted leading-relaxed">{feature.description}</p>
-          </div>
-        ))
-      }
+    
+    <!-- Heading -->
+    <div class="text-center mb-16 md:mb-24">
+      {title && <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-6">{title}</h2>}
+      {subtitle && <p class="text-xl text-gray-500 max-w-3xl mx-auto">{subtitle}</p>}
     </div>
-    {/* Footer Link */}
-    {
-      footerLink && (
-        <div class="text-center mt-10">
-          <a
-            href={footerLink.href}
-            class="text-primary hover:text-primary-dark font-medium transition-colors"
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Column 1: Tabs (Navigation) -->
+      <div class="lg:col-span-3 flex flex-col gap-4">
+        {features.map((feature, index) => (
+          <button
+            class="feature-tab group relative flex items-center gap-4 px-6 py-4 rounded-full border border-gray-200 bg-white text-left transition-all duration-300 hover:bg-gray-50 focus:outline-none"
+            data-index={index}
+            aria-label={`Select ${feature.title}`}
           >
-            {footerLink.label}
-          </a>
+            <!-- Progress Border SVG (Visible only when loading) -->
+            <svg class="progress-border absolute inset-0 w-full h-full pointer-events-none opacity-0" rx="9999">
+              <rect x="1" y="1" width="calc(100% - 2px)" height="calc(100% - 2px)" rx="28" ry="28" fill="none" stroke="#2563EB" stroke-width="2" pathLength="100" />
+            </svg>
+
+            <!-- Active Background (Visible only when active) -->
+            <div class="active-bg absolute inset-0 bg-gray-900 rounded-full opacity-0 transition-opacity duration-300"></div>
+
+            <!-- Icon -->
+            <span class="relative z-10 flex items-center justify-center w-6 h-6 text-gray-400 group-hover:text-gray-600 transition-colors icon-wrapper">
+              <Icon name={feature.icon} class="w-5 h-5" />
+            </span>
+
+            <!-- Title -->
+            <span class="relative z-10 text-sm font-semibold text-gray-600 group-hover:text-gray-900 transition-colors title-text">
+              {feature.title}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Column 2: Center Visual (Phone/Card Mockup) -->
+      <div class="lg:col-span-6 relative h-[400px] lg:h-[600px] flex items-center justify-center">
+        <div class="relative w-full max-w-[320px] aspect-[9/16] bg-gray-100 rounded-[3rem] border-8 border-white shadow-2xl overflow-hidden ring-1 ring-gray-900/5">
+          <!-- Screen Content items -->
+          {features.map((feature, index) => {
+            // Logic must be inside the map function scope
+            // Logic must be inside the map function scope
+            const videoSrc = feature.video;
+            const hasVideo = !!videoSrc;
+
+            return (
+              <div 
+                class={`feature-visual absolute inset-0 flex flex-col items-center justify-center p-0 overflow-hidden transition-all duration-700 ease-in-out ${hasVideo ? 'bg-neutral-900' : 'bg-white'}`}
+                data-index={index}
+                /* Initial state handled by CSS: opacity-0 translate-y-full */
+              >
+                {hasVideo ? (
+                  <video 
+                    src={videoSrc} 
+                    autoplay
+                    muted 
+                    loop 
+                    playsinline
+                    webkit-playsinline="true"
+                    preload="auto" 
+                    class="w-full h-full object-cover"
+                  />
+                ) : feature.image ? (
+                  <img 
+                    src={feature.image} 
+                    alt={feature.title} 
+                    class="w-full h-full object-cover" 
+                  />
+                ) : (
+                  <div class="flex flex-col items-center justify-center p-8 w-full h-full">
+                    <div class="w-20 h-20 rounded-2xl bg-blue-50 flex items-center justify-center mb-6 text-blue-600">
+                       <Icon name={feature.icon} class="w-10 h-10" />
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 text-center mb-2">{feature.title}</h4>
+                    <div class="w-full h-32 bg-gray-50 rounded-xl mt-8 animate-pulse"></div>
+                    <div class="w-3/4 h-4 bg-gray-100 rounded mt-4"></div>
+                    <div class="w-1/2 h-4 bg-gray-100 rounded mt-2"></div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+          
+          <!-- Mockup Frame Details -->
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-white rounded-b-xl z-20"></div>
         </div>
-      )
-    }
+        
+        <!-- Floating Badge (Decor) -->
+         <div id="feature-badge" class="absolute top-1/2 right-0 lg:-right-8 bg-white p-4 rounded-xl shadow-xl border border-gray-100 transform translate-x-4 opacity-0 transition-all duration-500">
+            <div class="flex items-center gap-3">
+               <div class="w-2 h-2 rounded-full bg-green-500"></div>
+               <span class="text-xs font-medium text-gray-600">Active Campaign</span>
+            </div>
+         </div>
+      </div>
+
+      <!-- Column 3: Right Content (Description) -->
+      <div class="lg:col-span-3 pl-0">
+        {features.map((feature, index) => (
+          <div 
+            class="feature-content absolute lg:static inset-0 lg:auto pointer-events-none lg:pointer-events-auto opacity-0 lg:opacity-100 transition-opacity duration-500"
+            data-index={index}
+            style="display: none;" 
+          >
+            <h3 class="text-3xl font-bold text-gray-900 mb-6 lg:block hidden tracking-tight">
+              {feature.contentTitle || feature.title}
+            </h3>
+             <!-- Mobile Title override -->
+             <h3 class="text-2xl font-bold text-gray-900 mb-4 lg:hidden">
+              {feature.contentTitle || feature.title}
+             </h3>
+
+            <p class="text-lg text-gray-600 leading-relaxed">
+              {feature.description}
+            </p>
+            
+            <div class="mt-8">
+               <a href={footerLink?.href || '#'} class="text-blue-600 font-semibold hover:text-blue-700 inline-flex items-center">
+                 Learn more 
+                 <Icon name="lucide:arrow-right" class="w-4 h-4 ml-2" />
+               </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
   </div>
 </section>
+
+<style>
+  /* SVG Progress Animation */
+  .progress-border rect {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100; /* Start empty */
+    transition: none; /* Reset transition */
+  }
+
+  /* When loading class is present, animate offset to 0 */
+  .feature-tab.is-loading .progress-border {
+    opacity: 1;
+  }
+  .feature-tab.is-loading .progress-border rect {
+    animation: borderFill 5s linear forwards;
+  }
+
+  /* Active Class Styles */
+  .feature-tab.is-active {
+    border-color: transparent;
+  }
+  .feature-tab.is-active .active-bg {
+    opacity: 1;
+  }
+  .feature-tab.is-active .icon-wrapper {
+    color: white;
+  }
+  .feature-tab.is-active .title-text {
+    color: white;
+  }
+
+  @keyframes borderFill {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Visual Transitions */
+  .feature-visual {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  .feature-visual.is-active {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .feature-content.is-active {
+    display: block !important;
+    opacity: 1;
+    position: relative;
+    pointer-events: auto;
+  }
+</style>
+
+
+
+<script>
+  let currentIndex = 0;
+  const tabs = document.querySelectorAll('.feature-tab');
+  const visuals = document.querySelectorAll('.feature-visual');
+  const contents = document.querySelectorAll('.feature-content');
+  const duration = 5000; // 5 seconds per slide
+  let timer: any;
+
+  // Helper to safely play video
+  function playVideo(video: HTMLVideoElement) {
+    if (!video) return;
+    
+    video.muted = true;
+    video.currentTime = 0;
+    
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .catch(error => {
+          // Retry once
+          setTimeout(() => {
+             video.play().catch(e => null);
+          }, 100);
+        });
+    }
+  }
+
+  function activateFeature(index: number) {
+    // Reset all
+    tabs.forEach(t => t.classList.remove('is-active', 'is-loading'));
+    visuals.forEach(v => {
+      v.classList.remove('is-active');
+      const video = v.querySelector('video');
+      if (video) video.pause();
+    });
+    contents.forEach(c => c.classList.remove('is-active'));
+
+    // Set Active State
+    if (tabs[index]) tabs[index].classList.add('is-active');
+    
+    if (visuals[index]) {
+      const activeVisual = visuals[index];
+      activeVisual.classList.add('is-active');
+      
+      const video = activeVisual.querySelector('video');
+      if (video) {
+        playVideo(video);
+        // Safety check for slow rendering
+        setTimeout(() => {
+             if (video.paused) playVideo(video);
+        }, 500);
+      }
+    }
+
+    if (contents[index]) contents[index].classList.add('is-active');
+    
+    // Prepare Next
+    const nextIndex = (index + 1) % tabs.length;
+    const nextTab = tabs[nextIndex];
+    if (nextTab) {
+        setTimeout(() => nextTab.classList.add('is-loading'), 50);
+    }
+
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      activateFeature(nextIndex);
+    }, duration);
+  }
+
+  // Handle Clicks
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      activateFeature(idx);
+    });
+  });
+
+  // Init
+  if (tabs.length > 0) {
+      activateFeature(0);
+  }
+</script>

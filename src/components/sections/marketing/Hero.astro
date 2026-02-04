@@ -1,90 +1,28 @@
 ---
-/**
- * Hero - Landing page hero section with flexible background options
- *
- * @description
- * A full-width hero section designed for landing pages. Includes a main headline,
- * supporting subtitle text, and up to two call-to-action buttons. Supports multiple
- * background types: solid color, gradient, image, or video.
- *
- * @example Default (solid background)
- * ```astro
- * <Hero
- *   title="Ship faster. Scale effortlessly."
- *   subtitle="The modern deployment platform for teams."
- *   primaryCTA={{ label: "Get Started", href: "/signup" }}
- * />
- * ```
- *
- * @example With gradient background
- * ```astro
- * <Hero
- *   title="Ship faster"
- *   subtitle="The modern platform for teams."
- *   primaryCTA={{ label: "Get Started", href: "/signup" }}
- *   backgroundType="gradient"
- *   gradient="from-primary/20 via-background to-background"
- * />
- * ```
- *
- * @example With image background
- * ```astro
- * <Hero
- *   title="Ship faster"
- *   subtitle="The modern platform for teams."
- *   primaryCTA={{ label: "Get Started", href: "/signup" }}
- *   backgroundType="image"
- *   backgroundImage="/images/hero-bg.jpg"
- *   overlay={true}
- *   overlayOpacity={60}
- * />
- * ```
- *
- * @example With video background
- * ```astro
- * <Hero
- *   title="Ship faster"
- *   subtitle="The modern platform for teams."
- *   primaryCTA={{ label: "Get Started", href: "/signup" }}
- *   backgroundType="video"
- *   backgroundVideo="/videos/hero-bg.mp4"
- *   backgroundVideoPoster="/images/hero-poster.jpg"
- *   overlay={true}
- * />
- * ```
- */
-
 interface Props {
-  /** Main headline text displayed prominently */
   title: string;
-  /** Supporting text that appears below the headline */
   subtitle: string;
-  /** Primary call-to-action button with label and link */
   primaryCTA: { label: string; href: string };
-  /** Optional secondary call-to-action button */
   secondaryCTA?: { label: string; href: string };
-  /** Background type */
+  trustBadges?: Array<{
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  }>;
   backgroundType?: 'solid' | 'gradient' | 'image' | 'video';
-  /** Solid background style (when backgroundType is 'solid') */
   background?: 'default' | 'muted' | 'accent';
-  /** Gradient classes (when backgroundType is 'gradient') */
   gradient?: string;
-  /** Background image URL (when backgroundType is 'image') */
   backgroundImage?: string;
-  /** Background video URL (when backgroundType is 'video') */
   backgroundVideo?: string;
-  /** Video poster image for loading state */
   backgroundVideoPoster?: string;
-  /** Show dark overlay on image/video backgrounds */
   overlay?: boolean;
-  /** Overlay opacity percentage (0-100) */
   overlayOpacity?: number;
-  /** Text color scheme for image/video backgrounds */
   textColor?: 'auto' | 'light' | 'dark';
-  /** Minimum height for the hero section */
   minHeight?: 'default' | 'screen' | 'large';
-  /** Content alignment */
   align?: 'center' | 'left';
+  ctaGif?: string;
+  backgroundColor?: string;
 }
 
 const {
@@ -92,138 +30,79 @@ const {
   subtitle,
   primaryCTA,
   secondaryCTA,
-  backgroundType = 'solid',
-  background = 'default',
-  gradient = 'from-primary/10 via-background to-background',
-  backgroundImage,
-  backgroundVideo,
-  backgroundVideoPoster,
-  overlay = false,
-  overlayOpacity = 50,
-  textColor = 'auto',
-  minHeight = 'default',
+  trustBadges,
   align = 'center',
+  minHeight = 'default',
+  ctaGif,
+  textColor = 'auto'
 } = Astro.props;
 
-// Solid background classes
-const solidBgClass = {
-  default: 'bg-background',
-  muted: 'bg-surface',
-  accent: 'bg-primary/5',
-}[background];
-
-// Determine if we need light text (for dark backgrounds)
-const needsLightText =
-  textColor === 'light' ||
-  (textColor === 'auto' && (backgroundType === 'image' || backgroundType === 'video') && overlay);
-
-// Text color classes
-const textClasses = needsLightText
-  ? {
-      heading: 'text-white',
-      body: 'text-white/80',
-      button: 'border-white/30 text-white hover:bg-white/10',
-    }
-  : {
-      heading: 'text-text',
-      body: 'text-text-muted',
-      button: 'border-border text-text hover:bg-surface',
-    };
-
-// Min height classes
-const minHeightClass = {
-  default: 'py-section',
-  large: 'py-24 md:py-32',
-  screen: 'min-h-[80vh] flex items-center',
-}[minHeight];
-
-// Alignment classes
+// Determine text alignment classes
 const alignClass = align === 'left' ? 'text-left' : 'text-center mx-auto';
 const buttonAlignClass = align === 'left' ? 'justify-start' : 'justify-center';
 ---
 
-<section
-  class:list={[
-    'relative overflow-hidden',
-    minHeightClass,
-    backgroundType === 'solid' && solidBgClass,
-    backgroundType === 'gradient' && `bg-linear-to-br ${gradient}`,
-  ]}
->
-  {/* Image Background */}
-  {
-    backgroundType === 'image' && backgroundImage && (
-      <div class="absolute inset-0 z-0">
-        <img src={backgroundImage} alt="" class="w-full h-full object-cover" loading="eager" />
+<section id="welcome" class="relative overflow-hidden min-h-screen flex items-center justify-center bg-white">
+
+  <!-- Content Layer -->
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center pt-20"> <!-- Added pt-20 to push content down slightly -->
+    
+    <!-- Main Title: Matches the 3-line bold layout from screenshot -->
+    <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1] mb-8 font-inter">
+      In a World shaped by AI, <br class="hidden md:block" />
+      Marketing needs to become <br class="hidden md:block" />
+      more <span class="text-slate-900">Human</span>
+    </h1>
+
+    <!-- Subtitle: Matches the lighter grey, 2-line layout -->
+    <p class="text-lg sm:text-xl text-slate-600 mb-12 leading-relaxed font-normal max-w-3xl mx-auto">
+      Infinity Reach is a storytelling company with branding & digital marketing expertise, built around human behavior to create meaningful brand connections, made for humans.
+    </p>
+
+    <!-- CTA Gif: Waveform Graphic -->
+    {ctaGif && (
+      <div class="flex justify-center mb-12">
+        <img 
+          src={ctaGif} 
+          alt="Hero animation" 
+          class="h-16 w-auto object-contain opacity-90" 
+        />
       </div>
-    )
-  }
+    )}
 
-  {/* Video Background */}
-  {
-    backgroundType === 'video' && backgroundVideo && (
-      <div class="absolute inset-0 z-0">
-        <video
-          autoplay
-          muted
-          loop
-          playsinline
-          poster={backgroundVideoPoster}
-          class="w-full h-full object-cover"
-        >
-          <source src={backgroundVideo} type="video/mp4" />
-        </video>
-      </div>
-    )
-  }
-
-  {/* Overlay */}
-  {
-    overlay && (backgroundType === 'image' || backgroundType === 'video') && (
-      <div class="absolute inset-0 z-1 bg-black" style={`opacity: ${overlayOpacity / 100}`} />
-    )
-  }
-
-  {/* Content */}
-  <div
-    class:list={[
-      'relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8',
-      minHeight === 'screen' && 'w-full',
-    ]}
-  >
-    <div class:list={['max-w-3xl', alignClass]}>
-      <h1
-        class:list={[
-          'text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight',
-          textClasses.heading,
-        ]}
+    <!-- CTA Buttons: Blue primary, bordered secondary -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <a
+        href={primaryCTA.href}
+        class="inline-flex items-center justify-center px-8 py-3.5 rounded-md bg-[#2563EB] text-white font-semibold text-lg hover:bg-blue-700 transition-colors min-w-[200px]"
       >
-        {title}
-      </h1>
-      <p class:list={['mt-6 text-lg sm:text-xl leading-relaxed', textClasses.body]}>
-        {subtitle}
-      </p>
-      <div class:list={['mt-10 flex flex-col sm:flex-row items-center gap-4', buttonAlignClass]}>
+        {primaryCTA.label}
+      </a>
+      {secondaryCTA && (
         <a
-          href={primaryCTA.href}
-          class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-primary text-white font-medium hover:bg-primary-dark transition-colors w-full sm:w-auto"
+          href={secondaryCTA.href}
+          class="inline-flex items-center justify-center px-8 py-3.5 rounded-md bg-white text-slate-800 border border-slate-300 font-semibold text-lg hover:bg-slate-50 transition-colors min-w-[200px]"
         >
-          {primaryCTA.label}
+          {secondaryCTA.label}
         </a>
-        {
-          secondaryCTA && (
-            <a
-              href={secondaryCTA.href}
-              class:list={[
-                'inline-flex items-center justify-center px-6 py-3 rounded-md border font-medium transition-colors w-full sm:w-auto',
-                textClasses.button,
-              ]}
-            >
-              {secondaryCTA.label}
-            </a>
-          )
-        }
-      </div>
+      )}
     </div>
+
+    <!-- Trust Badges (Optional - kept if needed, but styling adjusted to be subtle at bottom) -->
+    {trustBadges && trustBadges.length > 0 && (
+      <div class="mt-20 flex flex-wrap items-center justify-center gap-8 md:gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+        {trustBadges.map((badge) => (
+          <img
+            src={badge.src}
+            alt={badge.alt}
+            width={badge.width}
+            height={badge.height}
+            class="h-6 w-auto object-contain"
+          />
+        ))}
+      </div>
+    )}
   </div>
 </section>
+
+

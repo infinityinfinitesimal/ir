@@ -1,0 +1,108 @@
+---
+/**
+ * CaseStudiesSection.astro
+ */
+interface CaseStudy {
+  client: string;
+  title: string;
+  description: string;
+  image: string;
+  href: string;
+  tags?: string[];
+}
+
+interface Props {
+  title?: string;
+  link?: { text: string; href: string };
+  studies: CaseStudy[];
+  background?: 'default' | 'muted';
+}
+
+const { title = "Digital Marketing Case Studies", link = { text: "See all projects", href: "/work" }, studies, background = 'muted' } = Astro.props;
+
+const bgClass = {
+  default: 'bg-white',
+  muted: 'bg-slate-50', // approximating the light blue-grey
+}[background];
+---
+
+<section class:list={['py-20 lg:py-28 overflow-hidden', bgClass]}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 gap-4">
+      <h2 class="text-3xl md:text-5xl font-bold text-gray-900 tracking-tight">{title}</h2>
+      {link && (
+        <a 
+          href={link.href} 
+          class="group flex items-center gap-2 text-gray-500 hover:text-gray-900 transition-colors font-medium text-lg pb-1"
+        >
+          {link.text}
+          <span class="block w-2 h-2 rounded-full bg-gray-300 group-hover:bg-primary transition-colors"></span>
+        </a>
+      )}
+    </div>
+
+    <!-- Scrollable Container -->
+    <div 
+      class="flex overflow-x-auto gap-6 pb-12 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-hide snap-x snap-mandatory"
+      style="scrollbar-width: none; -ms-overflow-style: none;"
+    >
+      {studies.map((study) => (
+        <a 
+          href={study.href} 
+        <a 
+          href={study.href} 
+          class="relative flex-none w-[85vw] sm:w-[320px] md:w-[383px] bg-white rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 snap-center group overflow-hidden border border-gray-100/50 flex flex-col"
+        >
+          <!-- Image (Aspect Ratio 383:257) -->
+          <div class="w-full aspect-[383/257] overflow-hidden bg-gray-100 relative flex-shrink-0">
+             <div class="absolute top-4 left-4 z-10 flex gap-2">
+                {study.tags?.map(tag => (
+                   <span class="px-3 py-1 bg-white/90 backdrop-blur-sm text-xs font-semibold text-gray-700 rounded-full shadow-sm">
+                     {tag}
+                   </span>
+                ))}
+             </div>
+            <img 
+              src={study.image} 
+              alt={study.client} 
+              class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" 
+            />
+          </div>
+
+          <!-- Content -->
+          <div class="flex-1 px-6 py-8 flex flex-col items-center justify-start text-center bg-white relative">
+             {/* Logo Placeholder or Client Name */}
+             <div class="mb-4">
+               {/* If we had client logos, they'd go here. Using text for now as per reference */}
+             </div>
+
+            <h3 class="text-2xl font-black text-gray-900 uppercase tracking-wide mb-4">
+              {study.client}
+            </h3>
+            
+            <p class="text-gray-600 leading-relaxed text-base line-clamp-3 mb-6 max-w-sm mx-auto">
+              {study.description}
+            </p>
+
+            <span class="text-primary font-semibold group-hover:underline decoration-2 underline-offset-4">
+               Read Case Study
+            </span>
+          </div>
+        </a>
+      ))}
+      
+      <!-- Spacer for end of scroll -->
+      <div class="w-4 shrink-0 sm:hidden"></div>
+    </div>
+
+    <!-- Pagination Dots (Static visual for now, fits 'scrollable tiles' vibe) -->
+    <div class="flex justify-center gap-3 mt-4">
+        <div class="w-2.5 h-2.5 rounded-full bg-gray-800"></div>
+        <div class="w-2.5 h-2.5 rounded-full bg-gray-300"></div>
+        <div class="w-2.5 h-2.5 rounded-full bg-gray-300"></div>
+    </div>
+
+  </div>
+</section>

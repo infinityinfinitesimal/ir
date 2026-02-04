@@ -14,54 +14,46 @@ import type { Navigation } from '../lib/types';
 export const navigation: Navigation = {
   /**
    * Header Navigation
-   * - main: Primary navigation links
-   * - cta: Call-to-action buttons on the right
    */
   header: {
     main: [
-      { label: 'Features', href: '/features' },
-      { label: 'Pricing', href: '/pricing' },
-      { label: 'Demo', href: '/dashboard' },
-      { label: 'Customers', href: '/customers' },
-      { label: 'Enterprise', href: '/enterprise' },
-      { label: 'Docs', href: '/docs', feature: 'docs' },
-      { label: 'Blog', href: '/blog', feature: 'blog' },
+      { label: 'HOME', href: '/' },
+      { label: 'ABOUT US', href: '/about' },
+      { label: 'SERVICES', href: '/services' },
+      { label: 'CAREERS', href: '/careers' },
+      { label: 'BLOG', href: '/blog', feature: 'blog' },
+      { label: 'CONTACT US', href: '/contact' },
     ],
     cta: [
-      { label: 'Login', href: '/login', variant: 'ghost' },
-      { label: 'Get Started', href: '/register', variant: 'primary' },
+      { label: 'Book Consultation', href: '/contact', variant: 'primary' },
     ],
   },
 
   /**
    * Footer Navigation
-   * Organized into 5 columns: Product, Solutions, Resources, Company, Legal
    */
   footer: {
     product: [
-      { label: 'Features', href: '/features' },
-      { label: 'Integrations', href: '/integrations' },
-      { label: 'Security', href: '/security' },
-      { label: 'Pricing', href: '/pricing' },
-      { label: 'FAQ', href: '/faq' },
+      { label: 'Branding', href: '/services/branding' },
+      { label: 'Digital Marketing', href: '/services/digital-marketing' },
+      { label: 'Web Development', href: '/services/web-development' },
+      { label: 'SEO', href: '/services/seo' },
+      { label: 'Content Strategy', href: '/services/content' },
     ],
     solutions: [
-      { label: 'Enterprise', href: '/enterprise' },
-      { label: 'Customers', href: '/customers' },
-      { label: 'Request Demo', href: '/demo' },
-      { label: 'Status', href: '/status' },
+      { label: 'Startups', href: '/solutions/startups' },
+      { label: 'Enterprise', href: '/solutions/enterprise' },
+      { label: 'E-commerce', href: '/solutions/ecommerce' },
     ],
     resources: [
-      { label: 'Documentation', href: '/docs', feature: 'docs' },
+      { label: 'Case Studies', href: '/work' },
       { label: 'Blog', href: '/blog', feature: 'blog' },
-      { label: 'Changelog', href: '/changelog', feature: 'changelog' },
-      { label: 'Roadmap', href: '/roadmap', feature: 'roadmap' },
+      { label: 'Guides', href: '/guides' },
     ],
     company: [
-      { label: 'About', href: '/about' },
+      { label: 'About Us', href: '/about' },
       { label: 'Careers', href: '/careers' },
       { label: 'Contact', href: '/contact' },
-      { label: 'Testimonials', href: '/testimonials', feature: 'testimonials' },
     ],
     legal: [
       { label: 'Privacy', href: '/privacy' },

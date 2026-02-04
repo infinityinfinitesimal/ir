@@ -1,0 +1,42 @@
+---
+import IntegrationsGrid from './IntegrationsGrid.astro';
+
+const tools = [
+  {
+    name: 'Responsible Marketing',
+    logo: '/images/integrations/google-analytics.svg', // Placeholder paths
+    featured: true,
+    description: 'We are mindful of the real-world impact marketing can have on people and businesses.',
+    href: '/services/analytics',
+  },
+  {
+    name: 'Meta Ads',
+    logo: '/images/integrations/meta.svg', // Placeholder path
+    category: 'Advertising',
+    featured: true,
+    description: 'Targeted ad campaigns that reach your ideal audience.',
+    href: '/services/paid-media',
+  },
+  {
+    name: 'HubSpot',
+    logo: '/images/integrations/hubspot.svg', // Placeholder path
+    category: 'CRM',
+    featured: true,
+    description: 'Seamless lead management and marketing automation.',
+    href: '/services/crm',
+  },
+];
+
+const featuredTools = tools.filter((i) => i.featured);
+---
+
+<IntegrationsGrid
+  title="Our Principles"
+  subtitle="The principles that guide our work"
+  integrations={featuredTools}
+  variant="detailed"
+  invertOnDark={false}
+  columns={3}
+  background="default"
+  footerLink={{ label: 'View all tools →', href: '/tools' }}
+/>

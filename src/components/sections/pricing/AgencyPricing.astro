@@ -1,0 +1,43 @@
+---
+import PricingTable from './PricingTable.astro';
+
+const agencyPackages = [
+  {
+    name: 'Startup',
+    monthlyPrice: 999,
+    description: 'Essential branding & presence',
+    features: ['Brand Identity', 'Basic SEO', 'Social Media Setup', 'Monthly Report'],
+    cta: { label: 'Get Started', href: '/contact' },
+  },
+  {
+    name: 'Growth',
+    monthlyPrice: 2499,
+    description: 'Accelerate your market reach',
+    features: [
+      'Everything in Startup',
+      'Paid Ad Management',
+      'Content Marketing',
+      'Weekly Strategy Calls',
+    ],
+    highlighted: true,
+    cta: { label: 'Go for Growth', href: '/contact' },
+  },
+  {
+    name: 'Enterprise',
+    monthlyPrice: null,
+    customPrice: 'Custom',
+    description: 'Full-service dominance',
+    features: ['Dedicated Account Manager', 'Omnichannel Strategy', 'Custom Development', '24/7 Support'],
+    cta: { label: 'Contact Us', href: '/contact' },
+  },
+];
+---
+
+<PricingTable
+  title="Transparent Service Packages"
+  subtitle="Choose a plan that fits your growth stage."
+  plans={agencyPackages}
+  annualDiscount={20}
+  background="default"
+  footerLink={{ label: 'Get a custom quote →', href: '/contact' }}
+/>
